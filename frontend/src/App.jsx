@@ -4,49 +4,34 @@ import { CartProvider } from './context/CartContext'
 import NavBar from './components/NavBar'
 import Hero from './components/Hero'
 import Menu from './components/Menu'
-import Categories from './components/Categories'
 import CartDrawer from './components/CartDrawer'
 import About from './components/About'
-import Testimonials from './components/Testimonials'
+import Highlights from './components/Highlights'
 import Footer from './components/Footer'
+import SignupPage from './components/SignupPage'
+import CheckoutPage from './components/CheckoutPage'
+
+function HomePage(){
+  return (
+	<main className="container">
+	  <Hero />
+	  <Menu />
+	  <About />
+	  <Highlights />
+	</main>
+  )
+}
 
 export default function App() {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+
   return (
 	<CartProvider>
-	<div>
+	<div id="top">
 	  <NavBar />
-		<div>
-		{/* NavBar will render header */}
-	  </div>
-
-	  <main className="container">
-		<Hero />
-
-		<Menu />
-
-		<About />
-
-		<Testimonials />
-
-		<Footer />
-		<CartDrawer />
-
-	  </main>
-
-	  <footer style={{padding:'2rem 0',marginTop:'2rem',borderTop:'1px solid #f3f4f6'}}>
-		<div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-		  <div>
-			<div className="brand">CRAVE</div>
-			<div className="lead">© {new Date().getFullYear()} CRAVE — All rights reserved</div>
-		  </div>
-		  <div>
-			<nav aria-label="Footer">
-			  <a style={{marginRight:12,color:'var(--muted)'}} href="#">Privacy</a>
-			  <a style={{color:'var(--muted)'}} href="#">Contact</a>
-			</nav>
-		  </div>
-		</div>
-	  </footer>
+	  {pathname === '/signup' ? <SignupPage /> : pathname === '/checkout' ? <CheckoutPage /> : <HomePage />}
+	  <Footer />
+	  <CartDrawer />
 	</div>
 	</CartProvider>
   )

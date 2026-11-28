@@ -14,9 +14,15 @@ export default function Menu(){
   },[active])
 
   return (
-	<section>
-	  <h2>Menu</h2>
-	  <p className="lead">Popular dishes handpicked for you</p>
+  <section id="menu" className="menu-section">
+	  <div className="section-heading">
+		<div>
+		  <p className="section-eyebrow">MADE FOR YOUR MOOD</p>
+		  <h2>Good things are<br className="mobile-break" /> on the menu.</h2>
+		  <p className="section-description">The familiar favorites you love, plus a few worth discovering.</p>
+		</div>
+		<p className="menu-count"><span>{items.length.toString().padStart(2, '0')}</span> things to crave</p>
+	  </div>
 	  <Categories categories={categories} active={active} onChange={setActive} />
 
 	  <div className="menu-grid">

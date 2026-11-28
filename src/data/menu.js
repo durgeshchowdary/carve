@@ -97,4 +97,9 @@ const menu = [
   }
 ];
 
+export const categories = [
+  'All',
+  ...Array.from(new Set(menu.map(item => item.category)))
+];
+
 export default menu;

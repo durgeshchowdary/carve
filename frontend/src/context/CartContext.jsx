@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 const CartContext = createContext(null)
 
@@ -6,9 +6,18 @@ export function CartProvider({ children }){
   const [items, setItems] = useState(() => {
 	try{
 	  const raw = localStorage.getItem('crave_cart')
-	  return raw ? JSON.parse(raw) : []
+	  const storedItems = raw ? JSON.parse(raw) : []
+	  if(!Array.isArray(storedItems)) return []
+
+	  return storedItems
+		.filter(item => item && item.id != null && Number.isFinite(Number(item.price)))
+		.map(item => ({
+		  ...item,
+		  qty: Math.max(1, Math.floor(Number(item.qty ?? item.quantity) || 1))
+		}))
 	}catch(e){ return [] }
   })
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(()=>{
 	try{ localStorage.setItem('crave_cart', JSON.stringify(items)) }catch(e){}
@@ -41,10 +50,27 @@ export function CartProvider({ children }){
 	})
   }
 
+  function clearCart(){
+	setItems([])
+  }
+
+  const openCart = useCallback(()=>setIsOpen(true),[])
+  const closeCart = useCallback(()=>setIsOpen(false),[])
   const subtotal = items.reduce((s,i)=>s + i.price * i.qty, 0)
 
   return (
-	<CartContext.Provider value={{items, addItem, removeItem, increment, decrement, subtotal}}>
+	<CartContext.Provider value={{
+	  items,
+	  addItem,
+	  removeItem,
+	  increment,
+	  decrement,
+	  clearCart,
+	  subtotal,
+	  isOpen,
+	  openCart,
+	  closeCart
+	}}>
 	  {children}
 	</CartContext.Provider>
   )

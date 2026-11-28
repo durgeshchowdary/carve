@@ -2,18 +2,22 @@ import React from 'react'
 
 export default function Footer(){
   return (
-	<footer style={{padding:'2rem 0',marginTop:'2rem',borderTop:'1px solid #f3f4f6'}}>
-	  <div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+	<footer className="site-footer">
+	  <div className="container footer-inner">
 		<div>
-		  <div className="brand">CRAVE</div>
-		  <div className="lead">Delicious food delivered fast</div>
+		  <div className="brand">CRAVE<span>.</span></div>
+		  <p className="footer-tagline">A little joy, one meal at a time.</p>
 		</div>
-		<div>
-		  <nav aria-label="Footer">
-			<a style={{marginRight:12,color:'var(--muted)'}} href="#">Privacy</a>
-			<a style={{color:'var(--muted)'}} href="#">Contact</a>
-		  </nav>
-		</div>
+		<nav className="footer-links" aria-label="Footer navigation">
+		  <a href="/#menu">Menu</a>
+		  <a href="/#about">Our story</a>
+		  <a href="/">Back to top ↑</a>
+		</nav>
+		<p className="footer-copyright">© {new Date().getFullYear()} CRAVE</p>
+		<p className="footer-credit">
+		  Made by Rahul Singh <span aria-hidden="true">·</span>{' '}
+		  <a href="tel:9411154258">9411154258</a>
+		</p>
 	  </div>
 	</footer>
   )

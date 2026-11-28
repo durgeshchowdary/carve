@@ -2,28 +2,31 @@ import React from 'react'
 import { useCart } from '../context/CartContext'
 
 export default function NavBar(){
-  const { items } = useCart()
+  const { items, openCart } = useCart()
   const count = items.reduce((s,i)=>s + i.qty, 0)
 
   return (
+	<>
+	<div className="announcement-strip">
+	  <span>Good food. Right when you need it.</span>
+	  <a href="/#menu">See what’s cooking <span aria-hidden="true">→</span></a>
+	</div>
 	<header className="site-header">
-	  <div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-		<div style={{display:'flex',alignItems:'center',gap:12}}>
-		  <div className="brand">CRAVE</div>
-		  <nav aria-label="Primary" style={{display:'flex',gap:12}}>
-			<a href="#menu" style={{color:'var(--muted)'}}>Menu</a>
-			<a href="#about" style={{color:'var(--muted)'}}>About</a>
-			<a href="#testimonials" style={{color:'var(--muted)'}}>Testimonials</a>
-		  </nav>
-		</div>
-
-		<div style={{display:'flex',alignItems:'center',gap:12}}>
-		  <button className="btn secondary">Sign up</button>
-		  <button className="btn" aria-label="Open cart">
-			Cart <span style={{marginLeft:8}} className="cart-indicator">{count}</span>
+	  <div className="container site-header-inner">
+		<a className="brand" href="/" aria-label="CRAVE home">CRAVE<span>.</span></a>
+		<nav className="primary-nav" aria-label="Main navigation">
+		  <a href="/#menu">Menu</a>
+		  <a href="/#about">Our story</a>
+		  <a href="/#why-crave">Why CRAVE</a>
+		</nav>
+		<div className="header-actions">
+		  <a className="signup-link" href="/signup">Sign up <span aria-hidden="true">↗</span></a>
+		  <button type="button" className="btn cart-btn" aria-label={`Open cart, ${count} items`} onClick={openCart}>
+			Your bag <span className="cart-indicator">{count}</span>
 		  </button>
 		</div>
 	  </div>
 	</header>
+	</>
   )
 }

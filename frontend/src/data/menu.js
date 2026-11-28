@@ -21,7 +21,7 @@ const menu = [
     description: 'Creamy tomato-based gravy with tender chicken and aromatic spices.',
     price: 389,
     category: 'Main Course',
-    image: 'https://images.unsplash.com/photo-1603894542802-f3c2d7f3b5a6?w=500&h=500&fit=crop'
+    image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&h=500&fit=crop'
   },
   {
     id: 'curry-2',
@@ -61,7 +61,7 @@ const menu = [
     description: 'Silky tagliatelle pasta tossed in wild mushroom truffle cream.',
     price: 379,
     category: 'Pasta',
-    image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=500&h=500&fit=crop'
+    image: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=500&h=500&fit=crop'
   },
   {
     id: 'dessert-1',
@@ -69,7 +69,7 @@ const menu = [
     description: 'Soft milk-solid dumplings dipped in warm cardamom sugar syrup.',
     price: 120,
     category: 'Desserts',
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=500&h=500&fit=crop'
+    image: 'https://images.unsplash.com/photo-1593701461250-d7b22dfd3a77?w=500&h=500&fit=crop'
   },
   {
     id: 'dessert-2',
@@ -95,6 +95,11 @@ const menu = [
     category: 'Drinks',
     image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&h=500&fit=crop'
   }
+];
+
+export const categories = [
+  'All',
+  ...Array.from(new Set(menu.map(item => item.category)))
 ];
 
 export default menu;

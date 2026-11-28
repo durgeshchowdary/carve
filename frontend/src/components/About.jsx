@@ -1,15 +1,19 @@
 import React from 'react'
+import menuData from '../data/menu'
 
-export default function About(){
+export default function About() {
   return (
-	<section id="about" style={{padding:'2rem 0'}}>
-	  <div style={{display:'flex',gap:16,alignItems:'center'}}>
-		<div style={{flex:1}}>
-		  <h2>About CRAVE</h2>
-		  <p className="lead">CRAVE was founded to bring delicious, handcrafted meals to your doorstep. We focus on fresh ingredients and friendly service.</p>
-		  <p style={{color:'var(--muted)'}}>Simple menu, honest food, and quick delivery. We hope you enjoy every bite.</p>
-		</div>
-		<div style={{width:280,height:180,background:'#fff2f2',borderRadius:12,display:'flex',alignItems:'center',justifyContent:'center'}}>Image</div>
+	<section id="about" className="story-section">
+	  <div className="story-copy">
+		<p className="section-eyebrow">A LITTLE ABOUT US</p>
+		<h2>Life’s busy.<br /><em>Dinner shouldn’t be.</em></h2>
+		<p>CRAVE is here for the end-of-day exhale, the “what are we eating?” moment, and every little craving in between.</p>
+		<p>We bring a thoughtful mix of comfort-food classics to your table—so choosing something delicious is the easiest part of your day.</p>
+		<a className="story-link" href="#menu">Take a look at the menu <span aria-hidden="true">→</span></a>
+	  </div>
+	  <div className="story-visual">
+		<img src={menuData[0].image} alt="Paneer tikka, prepared with care" loading="lazy" decoding="async" />
+		<div className="story-note"><span>THE CRAVE WAY</span><strong>Good food,<br />no big occasion.</strong></div>
 	  </div>
 	</section>
   )

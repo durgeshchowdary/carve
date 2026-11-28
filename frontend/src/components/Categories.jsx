@@ -2,9 +2,15 @@ import React from 'react'
 
 export default function Categories({ categories = ['All','Pizza','Burgers','Sides','Drinks'], active='All', onChange=()=>{} }){
   return (
-	<div className="categories" role="tablist" aria-label="Categories">
+	<div className="categories" role="group" aria-label="Filter menu by category">
 	  {categories.map(cat=> (
-		<button key={cat} className={"cat-btn" + (cat===active? ' active':'')} onClick={()=>onChange(cat)}>{cat}</button>
+		<button
+		  key={cat}
+		  type="button"
+		  className={`cat-btn${cat===active ? ' active' : ''}`}
+		  aria-pressed={cat===active}
+		  onClick={()=>onChange(cat)}
+		>{cat}</button>
 	  ))}
 	</div>
   )
